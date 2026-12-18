@@ -46,7 +46,8 @@ void setup() {
 void loop() {
   // 1) acquire
   unsigned long t;
-  int16_t az = imuReadAz(t);
+  int16_t ax, ay, az;
+  imuReadAccel(ax, ay, az, t);
 
   // 2) filter, remove gravity, convert to m/s^2
   float a = (kf.update(az) - cal.baseline) / cal.ideal * G;
@@ -60,5 +61,5 @@ void loop() {
 #else
   float rawA = 0;
 #endif
-  outputSample(rawA, a, integ.velocity(), integ.lastDtUs(), t);
+  outputSample(rawA, a, integ.velocity(), integ.lastDtUs(), t, ax, ay);
 }

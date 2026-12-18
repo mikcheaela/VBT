@@ -12,10 +12,15 @@ bool imuBegin() {
   return mpu.testConnection();
 }
 
-int16_t imuReadAz(unsigned long &tMicros) {
-  int16_t ax, ay, az, gx, gy, gz;
+void imuReadAccel(int16_t &ax, int16_t &ay, int16_t &az, unsigned long &tMicros) {
+  int16_t gx, gy, gz;
   mpu.getMotion6(&ax, &ay, &az, &gx, &gy, &gz);   // same read as before, so timing is unchanged
   tMicros = micros();
+}
+
+int16_t imuReadAz(unsigned long &tMicros) {
+  int16_t ax, ay, az;
+  imuReadAccel(ax, ay, az, tMicros);
   return az;
 }
 

@@ -33,4 +33,6 @@ tools/
 
 In `firmware/mpu6050/config.h`:
 - default: status line every 100 ms at 115200 baud
-- uncomment `#define LOG_MODE`: CSV `raw_a,filt_a,v,dt_ms` every sample at 500000 baud
+- uncomment `#define LOG_MODE`: CSV `raw_a,filt_a,v,dt_ms,ax,ay` every sample at 500000 baud
+  (ax, ay at nominal scale, for tilt analysis). Capture with a terminal that logs to a file,
+  such as PuTTY or CoolTerm, since the Serial Monitor may not keep a whole run.
